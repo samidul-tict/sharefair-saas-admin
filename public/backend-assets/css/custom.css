@@ -1,0 +1,251 @@
+/**
+ * Backend – ADA-compliant overrides and design tokens
+ */
+
+/* Sidebar brand logo – larger size next to "Share Fair" */
+.sidebar-brand .header-logo {
+  height: 2.5rem;
+  width: auto;
+  max-height: 48px;
+}
+
+/* ADA: Skip link */
+.skip-link-backend {
+  position: absolute;
+  top: -3rem;
+  left: 0.5rem;
+  z-index: 99999;
+  padding: 0.5rem 1rem;
+  background: var(--color-primary);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 4px;
+}
+.skip-link-backend:focus {
+  top: 0.5rem;
+  outline: 2px solid var(--focus-ring-color);
+  outline-offset: 2px;
+}
+
+/**
+ * Matches frontend design-tokens for consistent color and focus.
+ */
+
+:root {
+  --color-primary: #006691;
+  --color-primary-hover: #0080b0;
+  --color-success: #1e7e34;
+  --color-warning: #856404;
+  --color-danger: #b52b2b;
+  --color-text: #1a1a1a;
+  --color-text-muted: #505050;
+  --focus-ring-color: #006691;
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+  --touch-target-min: 44px;
+  /* Icons & buttons */
+  --icon-size-sm: 1rem;
+  --icon-size-md: 1.25rem;
+  --btn-icon-gap: 0.375rem;
+}
+
+/* ---- Standardized buttons: display, alignment, min height ---- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--btn-icon-gap);
+  min-height: 2.5rem;
+}
+@media (pointer: coarse) {
+  .btn { min-height: var(--touch-target-min); }
+}
+.btn-sm {
+  min-height: 2rem;
+}
+@media (pointer: coarse) {
+  .btn-sm { min-height: var(--touch-target-min); }
+}
+
+/* Icon inside buttons: consistent size and spacing */
+.btn .fas,
+.btn .far,
+.btn .fab,
+.btn .fal,
+.btn [data-feather] {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+  flex-shrink: 0;
+}
+.btn .fas,
+.btn .far,
+.btn .fab,
+.btn .fal {
+  font-size: var(--icon-size-sm);
+  line-height: 1;
+}
+/* Feather icons in sidebar (rendered by JS) */
+.sidebar-menu .nav-link [data-feather],
+.sidebar-menu .nav-link svg {
+  width: var(--icon-size-md);
+  height: var(--icon-size-md);
+  flex-shrink: 0;
+}
+.sidebar-menu .nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--btn-icon-gap);
+}
+
+/* ADA: visible focus for all interactive elements */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex="0"]:focus-visible,
+.btn:focus-visible,
+.form-control:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* Remove default outline only when not keyboard focus */
+a:focus:not(:focus-visible),
+button:focus:not(:focus-visible),
+input:focus:not(:focus-visible),
+select:focus:not(:focus-visible),
+textarea:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Bootstrap overrides: primary button to token color */
+.btn-primary {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #fff;
+}
+.btn-primary:hover {
+  background-color: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+  color: #fff;
+}
+.btn-primary:focus-visible {
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--focus-ring-color);
+}
+
+/* Success / danger / warning (WCAG-friendly) */
+.btn-success { background-color: var(--color-success); border-color: var(--color-success); }
+.btn-danger  { background-color: var(--color-danger);  border-color: var(--color-danger); }
+.alert-success { background-color: #d4edda; color: #1e7e34; border-color: #c3e6cb; }
+.alert-danger  { background-color: #f8d7da; color: #b52b2b; border-color: #f5c6cb; }
+.text-danger   { color: var(--color-danger) !important; }
+
+/* Form controls: focus ring and min touch target */
+.form-control:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 0.2rem rgba(0, 102, 145, 0.25);
+}
+@media (pointer: coarse) {
+  .form-control,
+  .form-check-input {
+    min-height: var(--touch-target-min);
+  }
+  .form-check-input {
+    min-width: var(--touch-target-min);
+  }
+}
+
+/* Tables: ensure sufficient contrast */
+.table th,
+.table td {
+  color: var(--color-text);
+}
+.table-light th {
+  background-color: #f5f5f5;
+  color: var(--color-text);
+}
+
+/* Backend responsive: card header form and content */
+.section-body .card-header .form-inline {
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.section-body .card-header .form-control,
+.section-body .card-header .btn {
+  min-width: 0;
+}
+@media (max-width: 576px) {
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 0.75rem;
+  }
+  .section-header .btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .section-body .card-header {
+    flex-direction: column;
+    align-items: stretch !important;
+  }
+  .section-body .card-header .form-inline {
+    flex-direction: column;
+  }
+  .section-body .card-header .form-control,
+  .section-body .card-header .btn {
+    width: 100%;
+    margin-right: 0 !important;
+    margin-bottom: 0.25rem;
+  }
+}
+
+/* Pagination: ensure buttons are visible in card footer */
+.card-footer .pagination {
+  margin-bottom: 0;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.25rem;
+}
+.card-footer .page-item .page-link {
+  color: var(--color-primary);
+  background-color: #fff;
+  border: 1px solid #dee2e6;
+  padding: 0.5rem 0.75rem;
+  min-height: 2.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.card-footer .page-item .page-link:hover {
+  color: var(--color-primary-hover);
+  background-color: #f8f9fa;
+  border-color: #dee2e6;
+}
+.card-footer .page-item.active .page-link {
+  color: #fff;
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+.card-footer .page-item.disabled .page-link {
+  color: var(--color-text-muted);
+  background-color: #fff;
+  border-color: #dee2e6;
+  cursor: not-allowed;
+}
+.card-footer .page-link:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
